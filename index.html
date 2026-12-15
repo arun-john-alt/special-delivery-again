@@ -14,10 +14,10 @@ h2 em{white-space:nowrap}h1 em,h2 em{display:block;font-size:1.36em}
 .fold:after{content:'';position:absolute;inset:0;background:#ffcaca;clip-path:polygon(0 100%,50% 41%,100% 100%)}
 .env .lid{z-index:3}.open .env .lid{z-index:0}.seal,.stamp,.to{z-index:4}.lid{background:linear-gradient(#ffdad0,#ffa7ab);clip-path:polygon(0 0,100% 0,53% 59%,50% 60%,47% 59%);transform-origin:top;transition:transform .46s}
 .note{background:var(--paper);inset:6%;color:var(--red);font:bold italic clamp(26px,6vw,42px) Georgia;padding-top:6%;transition:transform .46s .31s}
-.seal{left:40%;top:37%;width:20%;aspect-ratio:1;border-radius:50%;background:radial-gradient(at 34% 20%,#ec4853,#aa0928 75%);box-shadow:0 4px 0 #830924,0 7px 8px #84202d59,inset 0 0 0 4px #c21a35,inset 0 0 0 6px #fa6573;color:#ffe2cd;display:grid;place-items:center;font:clamp(29px,8vw,51px) Georgia;transition:.23s;animation:pulse 1s 2}
+.seal{left:40%;top:32%;width:20%;aspect-ratio:1;border-radius:50%;background:radial-gradient(at 34% 20%,#ec4853,#aa0928 75%);box-shadow:0 4px 0 #830924,0 7px 8px #84202d59,inset 0 0 0 4px #c21a35,inset 0 0 0 6px #fa6573;color:#ffe2cd;display:grid;place-items:center;font:clamp(29px,8vw,51px) Georgia;transition:.23s;animation:pulse 1s 2}
 @keyframes pulse{50%{scale:1.1}}
 .stamp{width:20%;right:4%;top:-9%;rotate:14deg;background:#fff8e9;border:4px dotted #ffbab4;outline:3px solid #fff8e9;box-shadow:1px 4px 6px #93293749;font:bold clamp(10px,2.4vw,16px) monospace;color:#a41936;padding:2% 0}.stamp b{display:block;font: bold clamp(21px,6vw,35px) Georgia}
-.to{bottom:5%;left:6%;font:bold italic clamp(18px,4.6vw,29px) Georgia;color:#8f162c;text-align:left}.to small{display:block;font:normal .68em system-ui;margin-top:3px}
+.to{bottom:5%;left:6%;font:bold italic min(5vw,28px) Georgia;color:#8f162c;text-align:left}.to small{display:block;font:normal .68em system-ui;margin-top:3px}
 .art{width:124%;left:-12%;top:-20%;pointer-events:none}
 .open .seal,.open .stamp{opacity:0}.open .lid{transform:rotateX(178deg)}.open .note{z-index:1;transform:translateY(-62%)}
 .pill{display:inline-block;background:var(--red);color:white;border-radius:32px;padding:14px 28px;font:bold 17px system-ui;box-shadow:0 4px #79152d}
@@ -39,9 +39,16 @@ footer{background:#ffe4e1;padding-bottom:100px}footer p{text-align:center}
 dialog{border:none;background:none;padding:0;max-width:94vw;color:white}dialog::backdrop{background:#210c17ed}dialog img{max-height:78dvh;max-width:92vw}dialog button{display:block;margin:6px auto;padding:0 20px}body:has(dialog[open]){overflow:hidden}
 @keyframes up{from{opacity:0;transform:translateY(25px)}}
 @media(min-width:850px){.row{display:flex;align-items:center;justify-content:center;gap:6vw;max-width:1150px;margin:auto}.row>*{flex:1;min-width:0}section:nth-child(even) .row{flex-direction:row-reverse}section:first-child{min-height:100svh;display:grid;align-content:center}section{padding-block:85px}.row>.pair{flex-direction:column}.row>.pair>*{max-width:80%;margin:8px auto}.row>.pair img{max-height:275px}}
-@media(max-height:500px) and (min-width:650px){#cover>div{display:flex;align-items:center;gap:7vw}#cover{padding:65px 0 25px}h1{font-size:5vw}#mail{width:min(35vw,320px);margin:0}#mail .pill{margin-top:29px}}
+@media(max-height:500px) and (min-width:650px){#cover>div{display:flex;align-items:center;gap:7vw}#cover{padding:65px 0 25px}h1{font-size:5vw}#mail{width:min(32vw,300px);margin:12px 0 0}#mail .pill{margin-top:29px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
-main{overflow-x:clip}section,footer,.row{min-width:0;max-width:100%}section:first-child .print{width:min(100%,365px)}.pair .print{min-width:0}h2 em{font-size:1.22em}.print img{object-fit:contain} @media(max-width:400px){h1{font-size:9.5vw}h2{font-size:10vw}.pair .print{padding:6px 6px 18px}}</style>
+main{overflow-x:clip}section,footer,.row{min-width:0;max-width:100%}section:first-child .print{width:min(100%,365px)}.pair .print{min-width:0}h2 em{font-size:1.22em}.print img{object-fit:contain} @media(max-width:400px){h1{font-size:9.5vw}h2{font-size:10vw}.pair .print{padding:6px 6px 18px}}
+@media(max-height:500px) and (min-width:650px){.to{font-size:min(2.2vw,20px)}#sound{left:12px;right:auto}}
+body:has(main:not([hidden])) #sound{position:sticky;display:block;top:0;width:100%;right:auto;left:auto;border:none;border-bottom:1px solid #eed3cc;border-radius:0;background:#fff8ed;box-shadow:none;min-height:48px;padding-top:env(safe-area-inset-top)}
+body:has(main:not([hidden])) #sound:before{content:'Swa🔥';float:left;font:bold italic 18px Georgia}
+body:has(main:not([hidden])) #sound{text-align:right}
+html{scroll-padding-top:56px}section:first-child{padding-top:38px}
+@media(min-width:850px){section:first-child{min-height:calc(100svh - 48px)}}
+</style>
 <button id=sound aria-pressed=false>♫ Play music</button>
 <div id=cover><div><h1>Special Delivery,<em>Again!</em></h1>
 <button id=mail aria-label="Open your birthday letter"><span class=env>
@@ -76,7 +83,7 @@ cake.onclick=()=>{cake.setAttribute('aria-pressed','true');cake.querySelector('s
 hug.onclick=()=>{hug.textContent='Squeeeeeze! ♥';hearts()}
 el('again').onclick=()=>{story.hidden=true;mail.classList.remove('open');el('cover').hidden=false;cake.setAttribute('aria-pressed','false');cake.querySelector('span').textContent='Tap to make a wish';hug.textContent='Get a hug ♡';scrollTo(0,0);mail.focus({preventScroll:true})}
 document.querySelectorAll('.print').forEach(b=>b.onclick=()=>{viewer.querySelector('img').replaceWith(b.firstChild.cloneNode());viewer.showModal()})
-viewer.onclick=()=>viewer.close()
+viewer.onclick=e=>{if(e.target.tagName!='IMG')viewer.close()}
 let ctx,timer,next,bar
 const chords=[[48,55,59,64],[43,50,59,62],[45,52,55,60],[41,48,57,60],[40,47,55,62],[45,52,60,64],[38,45,53,60],[43,50,57,59]]
 const tune=[[76,79,83,81],[79,74,71],[72,76,79,76],[77,76,72],[71,74,79,83],[81,79,76],[77,81,84,81],[79,74,71],[79,83,86,84],[83,79,74],[81,84,88,86],[84,81,77],[79,83,86,83],[84,83,81],[77,76,74,72],[71,74,79]]
